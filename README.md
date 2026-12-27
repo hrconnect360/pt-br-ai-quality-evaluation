@@ -7,6 +7,7 @@ A practical, bilingual demonstration of how to evaluate AI-assisted search and a
 
 ## Start here
 
+- [Professional experience and transferable skills](PROFILE.md) — candidate background and an applied synthetic HR reporting example.
 - [Evaluation casebook (EN / PT-BR)](CASEBOOK.md) — six illustrative evaluations, including evidence and corrected answers.
 - [Evaluation rubric](RUBRIC.md) — scoring, severity, evidence requirements, and acceptance rules.
 - [Structured test dataset](cases.json) — machine-readable test examples.
