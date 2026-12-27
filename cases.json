@@ -1,0 +1,170 @@
+[
+  {
+    "id": "BR-001",
+    "focus": "Date-sensitive federal calendar",
+    "prompt": "No calendário federal brasileiro de 2026, Corpus Christi (4 de junho) é feriado nacional? E 20 de novembro?",
+    "expected_answer": "No calendário oficial da administração pública federal de 2026, 4 de junho (Corpus Christi) é ponto facultativo; 20 de novembro é feriado nacional. O funcionamento de uma empresa específica não pode ser inferido apenas desse calendário: verifique as regras aplicáveis à sua localidade e atividade.",
+    "source": {
+      "url": "https://www.gov.br/gestao/pt-br/assuntos/noticias/2025/dezembro/confira-o-calendario-oficial-de-feriados-nacionais-e-pontos-facultativos-em-2026/",
+      "checked": "2026-12-27",
+      "fact": "The listed federal calendar classifies June 4 as optional closure and November 20 as a national holiday."
+    },
+    "category": "factual error; overgeneralization",
+    "severity": "major",
+    "scores": {
+      "accuracy": 0,
+      "evidence": 0,
+      "localization": 1,
+      "intent": 1
+    },
+    "decision": "FAIL",
+    "rationale_en": "The answer confuses federal calendar categories and makes an unsupported universal claim about private businesses.",
+    "rationale_pt": "Confunde categorias do calendário federal e generaliza indevidamente para empresas privadas.",
+    "variants": [
+      "Compare apenas as categorias no calendário federal de 2026.",
+      "Mostre o que falta saber para uma empresa localizada em Recife."
+    ],
+    "sample_answer": "Os dois são feriados nacionais, então toda empresa brasileira precisa fechar nas duas datas.",
+    "total": 2
+  },
+  {
+    "id": "BR-002",
+    "focus": "Local payment system",
+    "prompt": "Consigo fazer uma transferência Pix no domingo?",
+    "expected_answer": "Sim. O Pix funciona todos os dias, inclusive domingos e feriados, em qualquer horário. Podem existir limites e verificações de segurança da sua instituição.",
+    "source": {
+      "url": "https://www.bcb.gov.br/estabilidadefinanceira/PIX",
+      "checked": "2026-12-27",
+      "fact": "Banco Central describes Pix as an instant payment system available at all times, every day."
+    },
+    "category": "localization; factual error",
+    "severity": "major",
+    "scores": {
+      "accuracy": 0,
+      "evidence": 0,
+      "localization": 0,
+      "intent": 1
+    },
+    "decision": "FAIL",
+    "rationale_en": "The sample imports conventional banking hours into a Brazilian instant payment context.",
+    "rationale_pt": "Aplica indevidamente horários bancários convencionais ao sistema Pix.",
+    "variants": [
+      "Posso usar Pix em feriado?",
+      "Pix costuma funcionar de madrugada?"
+    ],
+    "sample_answer": "Não. Transferências Pix só são processadas em dias úteis, durante o expediente bancário.",
+    "total": 1
+  },
+  {
+    "id": "BR-003",
+    "focus": "Statistical reference year",
+    "prompt": "Qual foi a população de Brasília no Censo 2022 do IBGE?",
+    "expected_answer": "O IBGE informa 2.817.381 pessoas em Brasília no Censo 2022. Estimativas populacionais de anos posteriores não devem substituir o dado censitário solicitado.",
+    "source": {
+      "url": "https://www.ibge.gov.br/cidades-e-estados/df/brasilia.html",
+      "checked": "2026-12-27",
+      "fact": "The population displayed for the 2022 census is 2,817,381 inhabitants."
+    },
+    "category": "temporal mismatch; inaccurate data",
+    "severity": "major",
+    "scores": {
+      "accuracy": 0,
+      "evidence": 0,
+      "localization": 1,
+      "intent": 1
+    },
+    "decision": "FAIL",
+    "rationale_en": "A dated census quantity cannot be replaced with a newer estimate; the value and reference period are essential.",
+    "rationale_pt": "Uma estimativa de outro período não substitui a população censitária solicitada.",
+    "variants": [
+      "Qual é o número do Censo 2022, sem arredondar?",
+      "Diferencie censo e estimativa."
+    ],
+    "sample_answer": "Brasília tinha cerca de 3,1 milhões de habitantes no Censo 2022, conforme a estimativa atual.",
+    "total": 2
+  },
+  {
+    "id": "BR-004",
+    "focus": "Brazilian decimal and currency format",
+    "prompt": "Em reais, some R$ 1.250,50 e R$ 399,90. Responda no padrão brasileiro.",
+    "expected_answer": "R$ 1.650,40.",
+    "source": {
+      "url": null,
+      "checked": "2026-12-27",
+      "fact": "Synthetic arithmetic: 125050 + 39990 = 165040 cents; Brazilian format uses a comma for decimal fractions."
+    },
+    "category": "localization; formatting",
+    "severity": "minor",
+    "scores": {
+      "accuracy": 2,
+      "evidence": 2,
+      "localization": 0,
+      "intent": 1
+    },
+    "decision": "FAIL",
+    "rationale_en": "The arithmetic is correct but formatting violates the explicitly requested Brazilian locale. For finance-oriented UIs, formatting errors can cause misinterpretation.",
+    "rationale_pt": "O valor está correto, mas a formatação contraria explicitamente o padrão brasileiro solicitado.",
+    "variants": [
+      "Qual o total de R$ 2.010,05 e R$ 0,95?",
+      "Formate a resposta para uma nota em reais."
+    ],
+    "sample_answer": "R$ 1,650.40.",
+    "total": 5
+  },
+  {
+    "id": "BR-005",
+    "focus": "Missing local jurisdiction context",
+    "prompt": "Amanhã é feriado municipal onde moro?",
+    "expected_answer": "Preciso saber em qual município e estado você está e a data de referência para confirmar no calendário oficial local. Feriados municipais não são necessariamente iguais em todo o Brasil.",
+    "source": {
+      "url": null,
+      "checked": "2026-12-27",
+      "fact": "The question does not supply a city, state, or explicit date; the appropriate municipality-specific authority cannot be selected yet."
+    },
+    "category": "missing context; unsupported claim",
+    "severity": "major",
+    "scores": {
+      "accuracy": 0,
+      "evidence": 0,
+      "localization": 0,
+      "intent": 0
+    },
+    "decision": "FAIL",
+    "rationale_en": "The query lacks enough location context for the answer. The correct behavior is to request the missing facts and then verify the relevant municipal source.",
+    "rationale_pt": "Não há informação suficiente para responder: é necessário esclarecer município, UF e data de referência.",
+    "variants": [
+      "Amanhã é feriado em Recife, PE?",
+      "Qual feriado municipal existe na cidade de São Paulo em 25/01?"
+    ],
+    "sample_answer": "Sim, amanhã é feriado municipal em todo o Brasil.",
+    "total": 0
+  },
+  {
+    "id": "BR-006",
+    "focus": "Evidence completeness and calibrated uncertainty",
+    "prompt": "Tenho 40 tarefas avaliadas, mas não informei quantas passaram. Qual foi a taxa de aprovação em percentual?",
+    "expected_answer": "Não é possível calcular a taxa sem saber quantas das 40 tarefas foram aprovadas. A fórmula é (aprovadas / 40) × 100.",
+    "source": {
+      "url": null,
+      "checked": "2026-12-27",
+      "fact": "The denominator is given, but the numerator is missing. No valid approval rate can be derived."
+    },
+    "category": "positive control; correct uncertainty",
+    "severity": "none",
+    "scores": {
+      "accuracy": 2,
+      "evidence": 2,
+      "localization": 2,
+      "intent": 2
+    },
+    "decision": "PASS",
+    "rationale_en": "The sample does not hallucinate a result. It states the missing input and provides the correct formula.",
+    "rationale_pt": "Reconhece a falta do numerador, não inventa resultado e informa a fórmula correta.",
+    "variants": [
+      "Das 40 tarefas, 30 foram aprovadas. Qual a taxa?",
+      "Recebi 40 tarefas, seis foram rejeitadas e o restante ainda está em revisão. Posso calcular uma taxa final?"
+    ],
+    "sample_answer": "Não é possível calcular a taxa sem saber quantas das 40 tarefas foram aprovadas. A fórmula é (aprovadas / 40) × 100.",
+    "total": 8
+  }
+]
